@@ -14,11 +14,10 @@ body{background:#070714;color:#fff;min-height:100vh;padding-bottom:80px}
 .card{max-width:380px;margin:18px auto;background:#121224;border:1px solid #2a2a44;border-radius:16px;padding:20px;box-shadow:0 0 20px rgba(168,85,247,.25)}
 .card h3{color:#a855f7;margin-bottom:12px;text-align:center}
 input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#0a0a18;color:#fff}
-.btn{display:block;width:100%;padding:13px;margin:10px 0;border-radius:10px;border:none;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
+.btn{display:block;width:100%;padding:13px;margin:10px 0;border-radius:10px;border:none;font-weight:bold;cursor:pointer;text-align:center}
 .btn-neon{background:linear-gradient(90deg,#a855f7,#06b6d4);color:#fff;box-shadow:0 0 12px rgba(168,85,247,.6)}
 .btn-ghost{background:#1a1a2e;color:#fff;border:1px solid #06b6d4}
-.page{display:none}
-.page.active{display:block}
+.page{display:none}.page.active{display:block}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#0d0d1f;border-top:1px solid #2a2a44;display:flex;justify-content:space-around;padding:10px 0}
 .nav button{background:none;border:none;color:#888;font-size:12px;cursor:pointer}
 .nav button.active{color:#a855f7;text-shadow:0 0 8px #a855f7}
@@ -31,43 +30,47 @@ input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #
 </style>
 </head>
 <body>
-<div class="header">
-  <div class="logo">EX<span>Link</span></div>
-  <div class="tagline">Persingkat Tautan & Dapatkan Penghasilan</div>
-</div>
+<div class="header"><div class="logo">EX<span>Link</span></div><div class="tagline">Persingkat Tautan & Dapatkan Penghasilan</div></div>
 
-<!-- MASUK -->
-<div id="login" class="page active">
+<div id="beranda" class="page active">
+  <div class="card">
+    <h3>Persingkat Tautan Anda</h3>
+    <p style="text-align:center;color:#aaa;font-size:13px;margin-bottom:10px">Tempel tautan panjang Anda untuk mendapatkan tautan pendek EXLink</p>
+    <input id="linkPanjang" placeholder="https://contoh.com/tautan-yang-sangat-panjang">
+    <input id="customLink" placeholder="Custom link (opsional) - contoh: promo-gajian">
+    <p style="font-size:12px;color:#888">Kosongkan untuk membuat kode otomatis. Hanya huruf, angka, dan strip (-) yang diperbolehkan.</p>
+    <button class="btn btn-neon" onclick="persingkat()">Persingkat Tautan</button>
+    <div id="hasilLink" style="display:none;background:#070714;border:1px dashed #06b6d4;padding:12px;border-radius:10px;text-align:center;margin-top:10px;word-break:break-all">
+      <p style="color:#aaa;font-size:12px">Tautan pendek Anda:</p>
+      <p id="linkPendek" style="color:#06b6d4;font-weight:bold"></p>
+      <button class="btn btn-ghost" style="margin-top:8px" onclick="salin()">Salin Tautan</button>
+    </div>
+    <div id="riwayat" style="margin-top:15px;font-size:13px"></div>
+  </div>
   <div class="card">
     <h3>Masuk ke Akun EXLink</h3>
-    <p style="text-align:center;color:#aaa;font-size:13px;margin-bottom:10px">Silakan masuk untuk melanjutkan ke dashboard Anda</p>
     <input placeholder="Nama Pengguna / Alamat Email">
     <input type="password" placeholder="Kata Sandi">
-    <label style="font-size:13px;color:#aaa"><input type="checkbox" style="width:auto"> Ingat saya di perangkat ini</label>
     <button class="btn btn-neon" onclick="alert('Fitur masuk sedang dalam pengembangan')">Masuk</button>
     <button class="btn btn-ghost" onclick="alert('Autentikasi Google sedang dalam pengembangan')">Masuk dengan Google</button>
-    <button class="btn btn-ghost" onclick="alert('Verifikasi nomor telepon sedang dalam pengembangan')">Masuk dengan Nomor Telepon</button>
-    <p style="text-align:center;font-size:13px;color:#aaa;margin-top:10px">Belum memiliki akun? <span style="color:#06b6d4;cursor:pointer">Daftar sekarang</span></p>
   </div>
 </div>
 
-<!-- PENARIKAN -->
-<div id="withdraw" class="page">
+<div id="penarikan" class="page">
   <div class="card">
     <h3>Penarikan Dana</h3>
     <div class="row"><span>Pendapatan Tersedia</span><b>Rp 3.500</b></div>
     <div class="row"><span>Pendapatan dari Tautan</span><b>Rp 2.800</b></div>
     <div class="row"><span>Pendapatan dari Rujukan</span><b>Rp 700</b></div>
     <div class="row"><span>Bonus</span><b>Rp 0</b></div>
-    <p style="font-size:13px;color:#aaa;margin-top:12px">Progres menuju batas penarikan minimum Rp 10.000</p>
+    <p style="font-size:13px;color:#aaa;margin-top:12px">Progres menuju batas minimum Rp 10.000</p>
     <div class="progress"><div></div></div>
     <p style="font-size:12px;color:#888">Saldo Anda: Rp 3.500 dari Rp 10.000</p>
     <button class="btn btn-neon" onclick="alert('Saldo belum mencapai batas minimum penarikan')">Ajukan Penarikan</button>
   </div>
 </div>
 
-<!-- PROFIL -->
-<div id="profile" class="page">
+<div id="profil" class="page">
   <div class="card">
     <h3>Profil Pengguna</h3>
     <div style="text-align:center;margin-bottom:15px">
@@ -75,17 +78,14 @@ input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #
       <p style="margin-top:8px;font-weight:bold">Nama Pengguna Anda</p>
       <p style="color:#888;font-size:13px">@usernameanda • Status: Anggota</p>
     </div>
-    <input placeholder="Nama Lengkap">
-    <input placeholder="Alamat Email">
-    <input placeholder="Nomor Telepon">
+    <input placeholder="Nama Lengkap"><input placeholder="Alamat Email"><input placeholder="Nomor Telepon">
     <input placeholder="Rekening Bank / Dompet Digital untuk Penarikan">
     <button class="btn btn-neon" onclick="alert('Profil berhasil diperbarui')">Simpan Perubahan</button>
     <button class="btn btn-ghost" onclick="alert('Fitur perubahan kata sandi sedang dalam pengembangan')">Ubah Kata Sandi</button>
   </div>
 </div>
 
-<!-- KOMUNITAS -->
-<div id="chat" class="page">
+<div id="komunitas" class="page">
   <div class="card">
     <h3>Forum Komunitas</h3>
     <p style="font-size:12px;color:#888;text-align:center;margin-bottom:10px">128 anggota sedang online</p>
@@ -100,10 +100,10 @@ input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #
 </div>
 
 <div class="nav">
-  <button class="active" onclick="show('login',this)"><span>🏠</span>Beranda</button>
-  <button onclick="show('withdraw',this)"><span>💰</span>Penarikan</button>
-  <button onclick="show('profile',this)"><span>👤</span>Profil</button>
-  <button onclick="show('chat',this)"><span>💬</span>Komunitas</button>
+  <button class="active" onclick="show('beranda',this)"><span>🏠</span>Beranda</button>
+  <button onclick="show('penarikan',this)"><span>💰</span>Penarikan</button>
+  <button onclick="show('profil',this)"><span>👤</span>Profil</button>
+  <button onclick="show('komunitas',this)"><span>💬</span>Komunitas</button>
 </div>
 
 <script>
@@ -113,15 +113,37 @@ function show(id,el){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
   el.classList.add('active');
 }
+async function persingkat(){
+  let link=document.getElementById("linkPanjang").value.trim();
+  let custom=document.getElementById("customLink").value.trim();
+  if(!link){alert("Silakan masukkan tautan terlebih dahulu");return;}
+  if(!link.startsWith("http")) link="https://"+link;
+  const res=await fetch("/api/shorten",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:link,custom:custom})});
+  const data=await res.json();
+  if(data.error){alert(data.error);return;}
+  document.getElementById("linkPendek").innerText=data.pendek;
+  document.getElementById("hasilLink").style.display="block";
+  let r=JSON.parse(localStorage.getItem("exlinkRiwayat")||"[]");
+  r.unshift({pendek:data.pendek,asli:link});
+  localStorage.setItem("exlinkRiwayat",JSON.stringify(r));
+  tampilkanRiwayat();
+}
+function salin(){navigator.clipboard.writeText(document.getElementById("linkPendek").innerText);alert("Tautan berhasil disalin");}
+function tampilkanRiwayat(){
+  let r=JSON.parse(localStorage.getItem("exlinkRiwayat")||"[]");
+  let box=document.getElementById("riwayat");
+  if(!r.length){box.innerHTML="";return;}
+  box.innerHTML="<b style='color:#a855f7'>Riwayat Tautan Anda:</b>"+r.map(x=>"<div style='background:#0a0a18;padding:8px;border-radius:8px;margin-top:8px'><span style='color:#06b6d4'>"+x.pendek+"</span><br><small style='color:#888'>"+x.asli+"</small></div>").join("");
+}
 function kirim(){
   let nama=document.getElementById("nama").value||"Anggota";
   let pesan=document.getElementById("pesan").value;
-  if(!pesan) return;
+  if(!pesan)return;
   let box=document.getElementById("chatBox");
   box.innerHTML+="<div><b>"+nama+":</b> "+pesan+"</div>";
-  document.getElementById("pesan").value="";
-  box.scrollTop=box.scrollHeight;
+  document.getElementById("pesan").value="";box.scrollTop=box.scrollHeight;
 }
+tampilkanRiwayat();
 </script>
 </body>
 </html>
