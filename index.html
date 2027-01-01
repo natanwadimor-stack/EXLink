@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXLink - Persingkat Link & Dapatkan Bayaran</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#070714;color:#fff;min-height:100vh;padding-bottom:80px}
+.header{text-align:center;padding:25px 20px 10px}
+.logo{font-size:32px;font-weight:bold;text-shadow:0 0 15px #a855f7}
+.logo span{color:#06b6d4}
+.tagline{color:#a855f7;font-weight:bold;font-size:14px;margin-top:5px}
+.card{max-width:380px;margin:18px auto;background:#121224;border:1px solid #2a2a44;border-radius:16px;padding:20px;box-shadow:0 0 20px rgba(168,85,247,.25)}
+.card h3{color:#a855f7;margin-bottom:12px;text-align:center}
+input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#0a0a18;color:#fff}
+.btn{display:block;width:100%;padding:13px;margin:10px 0;border-radius:10px;border:none;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
+.btn-neon{background:linear-gradient(90deg,#a855f7,#06b6d4);color:#fff;box-shadow:0 0 12px rgba(168,85,247,.6)}
+.btn-ghost{background:#1a1a2e;color:#fff;border:1px solid #06b6d4}
+.page{display:none}
+.page.active{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0d0d1f;border-top:1px solid #2a2a44;display:flex;justify-content:space-around;padding:10px 0}
+.nav button{background:none;border:none;color:#888;font-size:12px;cursor:pointer}
+.nav button.active{color:#a855f7;text-shadow:0 0 8px #a855f7}
+.nav button span{display:block;font-size:20px}
+.progress{height:10px;background:#222;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;width:35%;background:linear-gradient(90deg,#a855f7,#06b6d4)}
+.chatBox{height:220px;overflow-y:auto;background:#070714;padding:10px;border-radius:10px;font-size:14px}
+.chatBox b{color:#06b6d4}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222;font-size:14px}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="logo">EX<span>Link</span></div>
+  <div class="tagline">Persingkat Link & Dapatkan Bayaran</div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="page active">
+  <div class="card">
+    <h3>🔐 Masuk EXLink</h3>
+    <input placeholder="Username / Email">
+    <input type="password" placeholder="Password">
+    <label style="font-size:13px;color:#aaa"><input type="checkbox" style="width:auto"> Ingat saya</label>
+    <button class="btn btn-neon" onclick="alert('Login dummy dulu ya jir')">Masuk</button>
+    <button class="btn btn-ghost" onclick="alert('Nanti nyambung ke Google beneran')">G Masuk dengan Google</button>
+    <button class="btn btn-ghost" onclick="alert('Login pake nomor HP + OTP')">📱 Masuk dengan Nomor HP</button>
+    <p style="text-align:center;font-size:13px;color:#aaa">Belum punya akun? Daftar gratis</p>
+  </div>
+</div>
+
+<!-- WITHDRAW -->
+<div id="withdraw" class="page">
+  <div class="card">
+    <h3>💰 Tarik Saldo</h3>
+    <div class="row"><span>Pendapatan Tersedia</span><b>Rp 3.500</b></div>
+    <div class="row"><span>Dari Link Iklan</span><b>Rp 2.800</b></div>
+    <div class="row"><span>Dari Rujukan</span><b>Rp 700</b></div>
+    <div class="row"><span>Bonus</span><b>Rp 0</b></div>
+    <p style="font-size:13px;color:#aaa;margin-top:12px">Menuju penarikan minimal Rp 10.000</p>
+    <div class="progress"><div></div></div>
+    <p style="font-size:12px;color:#888">Rp 3.500 / Rp 10.000</p>
+    <button class="btn btn-neon" onclick="alert('Saldo belum cukup jir, kumpulin dulu')">Tarik Sekarang</button>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="page">
+  <div class="card">
+    <h3>👤 Profil Saya</h3>
+    <div style="text-align:center;margin-bottom:15px">
+      <div style="width:70px;height:70px;margin:auto;border-radius:50%;background:linear-gradient(45deg,#a855f7,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:bold">EX</div>
+      <p style="margin-top:8px;font-weight:bold">Username Kamu</p>
+      <p style="color:#888;font-size:13px">@usernamekamu • Level: Member</p>
+    </div>
+    <input placeholder="Nama Lengkap">
+    <input placeholder="Email">
+    <input placeholder="Nomor HP">
+    <input placeholder="Rekening / E-Wallet buat withdraw">
+    <button class="btn btn-neon" onclick="alert('Profil tersimpan (dummy)')">Simpan Profil</button>
+    <button class="btn btn-ghost" onclick="alert('Ganti password (dummy)')">Ganti Password</button>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div id="chat" class="page">
+  <div class="card">
+    <h3>💬 Obrolan Member</h3>
+    <p style="font-size:12px;color:#888;text-align:center;margin-bottom:10px">🟢 128 member online</p>
+    <div id="chatBox" class="chatBox">
+      <div><b>Admin:</b> Halo jir, selamat datang di EXLink 😄</div>
+      <div><b>Budi:</b> Link gua udah dapet klik 100 nih</div>
+    </div>
+    <input id="nama" placeholder="Nama kamu">
+    <input id="pesan" placeholder="Tulis pesan...">
+    <button class="btn btn-neon" onclick="kirim()">Kirim</button>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="active" onclick="show('login',this)"><span>🏠</span>Beranda</button>
+  <button onclick="show('withdraw',this)"><span>💰</span>Tarik</button>
+  <button onclick="show('profile',this)"><span>👤</span>Profil</button>
+  <button onclick="show('chat',this)"><span>💬</span>Chat</button>
+</div>
+
+<script>
+function show(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+}
+function kirim(){
+  let nama=document.getElementById("nama").value||"Anonim";
+  let pesan=document.getElementById("pesan").value;
+  if(!pesan) return;
+  let box=document.getElementById("chatBox");
+  box.innerHTML+="<div><b>"+nama+":</b> "+pesan+"</div>";
+  document.getElementById("pesan").value="";
+  box.scrollTop=box.scrollHeight;
+}
+</script>
+</body>
+</html>
