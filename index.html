@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EXLink - Persingkat Link & Dapatkan Bayaran</title>
+<title>EXLink - Persingkat Tautan & Dapatkan Penghasilan</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#070714;color:#fff;min-height:100vh;padding-bottom:80px}
@@ -33,76 +33,77 @@ input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #
 <body>
 <div class="header">
   <div class="logo">EX<span>Link</span></div>
-  <div class="tagline">Persingkat Link & Dapatkan Bayaran</div>
+  <div class="tagline">Persingkat Tautan & Dapatkan Penghasilan</div>
 </div>
 
-<!-- LOGIN -->
+<!-- MASUK -->
 <div id="login" class="page active">
   <div class="card">
-    <h3>🔐 Masuk EXLink</h3>
-    <input placeholder="Username / Email">
-    <input type="password" placeholder="Password">
-    <label style="font-size:13px;color:#aaa"><input type="checkbox" style="width:auto"> Ingat saya</label>
-    <button class="btn btn-neon" onclick="alert('Login dummy dulu ya jir')">Masuk</button>
-    <button class="btn btn-ghost" onclick="alert('Nanti nyambung ke Google beneran')">G Masuk dengan Google</button>
-    <button class="btn btn-ghost" onclick="alert('Login pake nomor HP + OTP')">📱 Masuk dengan Nomor HP</button>
-    <p style="text-align:center;font-size:13px;color:#aaa">Belum punya akun? Daftar gratis</p>
+    <h3>Masuk ke Akun EXLink</h3>
+    <p style="text-align:center;color:#aaa;font-size:13px;margin-bottom:10px">Silakan masuk untuk melanjutkan ke dashboard Anda</p>
+    <input placeholder="Nama Pengguna / Alamat Email">
+    <input type="password" placeholder="Kata Sandi">
+    <label style="font-size:13px;color:#aaa"><input type="checkbox" style="width:auto"> Ingat saya di perangkat ini</label>
+    <button class="btn btn-neon" onclick="alert('Fitur masuk sedang dalam pengembangan')">Masuk</button>
+    <button class="btn btn-ghost" onclick="alert('Autentikasi Google sedang dalam pengembangan')">Masuk dengan Google</button>
+    <button class="btn btn-ghost" onclick="alert('Verifikasi nomor telepon sedang dalam pengembangan')">Masuk dengan Nomor Telepon</button>
+    <p style="text-align:center;font-size:13px;color:#aaa;margin-top:10px">Belum memiliki akun? <span style="color:#06b6d4;cursor:pointer">Daftar sekarang</span></p>
   </div>
 </div>
 
-<!-- WITHDRAW -->
+<!-- PENARIKAN -->
 <div id="withdraw" class="page">
   <div class="card">
-    <h3>💰 Tarik Saldo</h3>
+    <h3>Penarikan Dana</h3>
     <div class="row"><span>Pendapatan Tersedia</span><b>Rp 3.500</b></div>
-    <div class="row"><span>Dari Link Iklan</span><b>Rp 2.800</b></div>
-    <div class="row"><span>Dari Rujukan</span><b>Rp 700</b></div>
+    <div class="row"><span>Pendapatan dari Tautan</span><b>Rp 2.800</b></div>
+    <div class="row"><span>Pendapatan dari Rujukan</span><b>Rp 700</b></div>
     <div class="row"><span>Bonus</span><b>Rp 0</b></div>
-    <p style="font-size:13px;color:#aaa;margin-top:12px">Menuju penarikan minimal Rp 10.000</p>
+    <p style="font-size:13px;color:#aaa;margin-top:12px">Progres menuju batas penarikan minimum Rp 10.000</p>
     <div class="progress"><div></div></div>
-    <p style="font-size:12px;color:#888">Rp 3.500 / Rp 10.000</p>
-    <button class="btn btn-neon" onclick="alert('Saldo belum cukup jir, kumpulin dulu')">Tarik Sekarang</button>
+    <p style="font-size:12px;color:#888">Saldo Anda: Rp 3.500 dari Rp 10.000</p>
+    <button class="btn btn-neon" onclick="alert('Saldo belum mencapai batas minimum penarikan')">Ajukan Penarikan</button>
   </div>
 </div>
 
-<!-- PROFILE -->
+<!-- PROFIL -->
 <div id="profile" class="page">
   <div class="card">
-    <h3>👤 Profil Saya</h3>
+    <h3>Profil Pengguna</h3>
     <div style="text-align:center;margin-bottom:15px">
       <div style="width:70px;height:70px;margin:auto;border-radius:50%;background:linear-gradient(45deg,#a855f7,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:bold">EX</div>
-      <p style="margin-top:8px;font-weight:bold">Username Kamu</p>
-      <p style="color:#888;font-size:13px">@usernamekamu • Level: Member</p>
+      <p style="margin-top:8px;font-weight:bold">Nama Pengguna Anda</p>
+      <p style="color:#888;font-size:13px">@usernameanda • Status: Anggota</p>
     </div>
     <input placeholder="Nama Lengkap">
-    <input placeholder="Email">
-    <input placeholder="Nomor HP">
-    <input placeholder="Rekening / E-Wallet buat withdraw">
-    <button class="btn btn-neon" onclick="alert('Profil tersimpan (dummy)')">Simpan Profil</button>
-    <button class="btn btn-ghost" onclick="alert('Ganti password (dummy)')">Ganti Password</button>
+    <input placeholder="Alamat Email">
+    <input placeholder="Nomor Telepon">
+    <input placeholder="Rekening Bank / Dompet Digital untuk Penarikan">
+    <button class="btn btn-neon" onclick="alert('Profil berhasil diperbarui')">Simpan Perubahan</button>
+    <button class="btn btn-ghost" onclick="alert('Fitur perubahan kata sandi sedang dalam pengembangan')">Ubah Kata Sandi</button>
   </div>
 </div>
 
-<!-- CHAT -->
+<!-- KOMUNITAS -->
 <div id="chat" class="page">
   <div class="card">
-    <h3>💬 Obrolan Member</h3>
-    <p style="font-size:12px;color:#888;text-align:center;margin-bottom:10px">🟢 128 member online</p>
+    <h3>Forum Komunitas</h3>
+    <p style="font-size:12px;color:#888;text-align:center;margin-bottom:10px">128 anggota sedang online</p>
     <div id="chatBox" class="chatBox">
-      <div><b>Admin:</b> Halo jir, selamat datang di EXLink 😄</div>
-      <div><b>Budi:</b> Link gua udah dapet klik 100 nih</div>
+      <div><b>Administrator:</b> Selamat datang di Forum Komunitas EXLink.</div>
+      <div><b>Anggota:</b> Tautan saya telah memperoleh 100 klik.</div>
     </div>
-    <input id="nama" placeholder="Nama kamu">
-    <input id="pesan" placeholder="Tulis pesan...">
-    <button class="btn btn-neon" onclick="kirim()">Kirim</button>
+    <input id="nama" placeholder="Nama Anda">
+    <input id="pesan" placeholder="Tulis pesan Anda di sini...">
+    <button class="btn btn-neon" onclick="kirim()">Kirim Pesan</button>
   </div>
 </div>
 
 <div class="nav">
   <button class="active" onclick="show('login',this)"><span>🏠</span>Beranda</button>
-  <button onclick="show('withdraw',this)"><span>💰</span>Tarik</button>
+  <button onclick="show('withdraw',this)"><span>💰</span>Penarikan</button>
   <button onclick="show('profile',this)"><span>👤</span>Profil</button>
-  <button onclick="show('chat',this)"><span>💬</span>Chat</button>
+  <button onclick="show('chat',this)"><span>💬</span>Komunitas</button>
 </div>
 
 <script>
@@ -113,7 +114,7 @@ function show(id,el){
   el.classList.add('active');
 }
 function kirim(){
-  let nama=document.getElementById("nama").value||"Anonim";
+  let nama=document.getElementById("nama").value||"Anggota";
   let pesan=document.getElementById("pesan").value;
   if(!pesan) return;
   let box=document.getElementById("chatBox");
